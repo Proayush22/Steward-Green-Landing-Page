@@ -1053,9 +1053,10 @@ window.addEventListener("resize", requestScrollUpdate, { passive: true });
 
 function setupStudyForm() {
   const modal = document.getElementById("study-modal");
-  const openButton = document.getElementById("open-study-form");
+  const openButtons = [...document.querySelectorAll(".js-open-study-form")];
+  let lastOpenButton = openButtons[0];
   const form = document.getElementById("study-form");
-  if (!modal || !openButton || !form) return;
+  if (!modal || !openButtons.length || !form) return;
 
   const closeButtons = modal.querySelectorAll(".study-form__close, [data-close-study-form]");
   const backButton = document.getElementById("study-back");
@@ -1234,7 +1235,7 @@ function setupStudyForm() {
     addressController?.abort();
     if (modal.open) modal.close();
     document.body.classList.remove("modal-open");
-    openButton.focus();
+    lastOpenButton?.focus();
   }
 
   function formatAddress(feature) {
@@ -1326,7 +1327,10 @@ function setupStudyForm() {
     }
   }
 
-  openButton.addEventListener("click", openModal);
+  openButtons.forEach((button) => button.addEventListener("click", () => {
+    lastOpenButton = button;
+    openModal();
+  }));
   closeButtons.forEach((button) => button.addEventListener("click", closeModal));
   modal.addEventListener("close", () => {
     document.body.classList.remove("modal-open");

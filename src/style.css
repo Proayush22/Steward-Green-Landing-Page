@@ -170,9 +170,13 @@ a {
 
 .header-cta {
   justify-self: end;
-  padding-bottom: 0.3rem;
+  padding: 0 0 0.3rem;
+  border: 0;
   border-bottom: 1px solid var(--lime);
+  background: transparent;
   color: #111112;
+  font: inherit;
+  cursor: pointer;
 }
 
 main {
