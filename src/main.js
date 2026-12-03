@@ -369,8 +369,8 @@ function createMapScene() {
     }
   });
 
-  const njToSanFrancisco = geoInterpolate([-74.4057, 40.0583], [-122.4194, 37.7749]);
-  const flightCoordinates = Array.from({ length: 49 }, (_, index) => njToSanFrancisco(index / 48));
+  const njToOregon = geoInterpolate([-74.4057, 40.0583], [-122.6765, 45.5231]);
+  const flightCoordinates = Array.from({ length: 49 }, (_, index) => njToOregon(index / 48));
   flightCoordinates.push(...flightCoordinates.slice(0, -1).reverse());
   const flightWaypoints = flightCoordinates.map((coordinate) => {
     const point = projection(coordinate);
@@ -1034,7 +1034,8 @@ function updateScrollStory() {
   const coverageViewOut = clamp((coverageRect.bottom - coverageStickyBottom) / (viewportHeight * 0.16));
   const coverageViewProgress = Math.min(coverageViewIn, coverageViewOut);
   setCoverageProgress(reducedMotion ? (coverageViewProgress > 0 ? 1 : 0) : coverageProgress, coverageViewProgress);
-  setTargetDotVisibility(Math.max(densityViewProgress, coverageViewProgress));
+  const coverageDotsVisibility = coverageProgress > 0 ? 1 : coverageViewProgress;
+  setTargetDotVisibility(Math.max(densityViewProgress, coverageDotsVisibility));
 
   const pageProgress = window.scrollY / Math.max(1, document.documentElement.scrollHeight - viewportHeight);
   mapMount.style.opacity = String(Math.max(clamp(1 - pageProgress * 0.8, 0.22, 1), densityViewProgress * 0.95, coverageViewProgress * 0.95));
